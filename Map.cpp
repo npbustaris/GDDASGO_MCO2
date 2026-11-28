@@ -1,0 +1,384 @@
+#include "Map.h"
+
+int Map::RandIntGenerator(int min, int max)
+{
+	uniform_int_distribution<int> random(min, max);	// range from min to max
+	return random(generator);
+}
+
+int Map::GetNodePos(int row, int col)
+{
+	return row * COLS + col;
+}
+
+NodeType Map::GenerateNodeTypes(int usedType)
+{
+	vector<NodeType> types = {ENEMY, MYSTERY, TREASURE, REST, MERCHANT};
+	vector<double> chances = {40, 25, 15, 15, 5};
+
+	// Rest/Treasure/Merchant nodes cannot be consecutively 
+	// occurring for the same type
+	if (usedType != -1) {
+		for (int i = 0; i < 5; i++) {
+			if (types[i] == usedType) {
+				chances[i] = 0;
+			}
+		}
+	}
+
+	discrete_distribution<int> randType(chances.begin(), chances.end());
+
+	return types[randType(generator)];
+}
+
+void Map::GenerateNodes()
+{
+	// First row starts at the bottom
+	for (int row = 0; row < ROWS; row++) {
+		int nodeCount;
+
+		if (row == 0 || row == ROWS - 1) {
+			nodeCount = RandIntGenerator(3, 5);
+		}
+		else {
+			nodeCount = RandIntGenerator(1, COLS);
+		}
+
+		// Randomly select unique columns
+		vector<int> columns;
+
+		for (int col = 0; col < COLS; col++) {
+			columns.push_back(col);
+		}
+
+		shuffle(columns.begin(), columns.end(), generator);
+
+		columns.resize(nodeCount);
+
+		sort(columns.begin(), columns.end());
+
+		int usedType = -1;
+
+		for (int col : columns) {
+			int id = GetNodePos(row, col);
+			NodeType type;
+
+			// First row for rest nodes only
+			if (row == 0) {
+				type = REST;
+			}
+
+			// Last row for enemy nodes only
+			else if (row == ROWS - 1) {
+				type = ENEMY;
+			}
+
+			// Middle rows for random assigned node types
+			else {
+				type = GenerateNodeTypes(usedType);
+			}
+
+			// Insert node into unordered_map
+			nodes[id] = {id, row, col, type};
+
+			// Initialize adjacency list
+			adjList[id] = {};
+
+			// Remember previous used node
+			if (type == REST || type == TREASURE ||	type == MERCHANT) {
+				usedType = type;
+			}
+			else {
+				usedType = -1;
+			}
+		}
+	}
+}
+
+string Map::NodeTypeName(NodeType type)
+{
+	switch (type) {
+		case ENEMY:	
+			SetConsoleTextAttribute(h, 4);	// red
+			return "Enemy"; break;
+		case MYSTERY: 
+			SetConsoleTextAttribute(h, 1);	// blue
+			return "Mystery"; break;
+		case TREASURE: 
+			SetConsoleTextAttribute(h, 6);	// yellow
+			return "Treasure"; break;
+		case REST: 
+			SetConsoleTextAttribute(h, 2);	// green
+			return "Rest"; break;
+		case MERCHANT: 
+			SetConsoleTextAttribute(h, 5);	// purple
+			return "Merchant"; break;
+	}
+
+	return "None";
+}
+
+string Map::NodeTypeSymbol(NodeType type)
+{
+	switch (type) {
+		case ENEMY: 
+			SetConsoleTextAttribute(h, 4);	// red
+			return "E"; break;
+		case MYSTERY: 
+			SetConsoleTextAttribute(h, 1);	// blue
+			return "M"; break;
+		case TREASURE: 
+			SetConsoleTextAttribute(h, 6);	// yellow
+			return "T"; break;
+		case REST:
+			SetConsoleTextAttribute(h, 2);	// green
+			return "R"; break;
+		case MERCHANT: 
+			SetConsoleTextAttribute(h, 5);	// purple
+			return "S"; break;
+	}
+
+	return "None";
+}
+
+bool Map::CheckEdgeIntersection(int currNodePos1, int currNodePos2, int nextNodePos1, int nextNodePos2)
+{
+	int x1 = nodes.at(currNodePos1).col;
+	int x2 = nodes.at(currNodePos2).col;
+
+	int y1 = nodes.at(nextNodePos1).col;
+	int y2 = nodes.at(nextNodePos2).col;
+
+	// Edges sharing endpoints are allowed
+	if (currNodePos1 == currNodePos2 || nextNodePos1 == nextNodePos2) {
+		return false;
+	}
+
+	// Check whether the edges intersect
+	return (x1 - x2) * (y1 - y2) < 0;
+}
+
+bool Map::CheckEdgeValidity(int currentNodePos, int nextNodePos)
+{
+	Node s = nodes.at(currentNodePos);
+	Node t = nodes.at(nextNodePos);
+
+	// Must connect to the next row
+	if (t.row != s.row + 1) {
+		return false;
+	}
+
+	// Cannot exceed 2 columns apart
+	if (abs(t.col - s.col) > 2) {
+		return false;
+	}
+
+	// Check existing edges
+	for (auto edge : edges) {
+		if (nodes.at(edge.first).row != s.row) continue;
+
+		if (CheckEdgeIntersection(currentNodePos, nextNodePos,
+								  edge.first, edge.second)) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+void Map::GenerateEdges()
+{
+	/*
+	Edges cannot be horizontal, cannot intersect, 
+	and may be a maximum of 2 columns apart
+	Edges must only go from lower row to upper row (going up the map)
+	*/
+	for (int row = 0; row < ROWS - 1; row++) {
+		// Process columns from left to right
+		for (int col = 0; col < COLS; col++) {
+
+			int source = GetNodePos(row, col);
+
+			// Skip empty positions
+			if (nodes.find(source) == nodes.end()) continue;
+			
+
+			vector<int> candidates;
+
+			// Find valid destination nodes
+			for (int nextCol = 0; nextCol < COLS; nextCol++) {
+				int target = GetNodePos(row + 1, nextCol);
+
+				// Check whether destination exists
+				if (nodes.find(target) == nodes.end()) {
+					continue;
+				}
+
+				if (CheckEdgeValidity(source, target)) {
+					candidates.push_back(target);
+				}
+			}
+
+			// Randomize destinations
+			shuffle(candidates.begin(), candidates.end(), generator);
+
+			// Choose one or two destinations
+			int edgeCount = std::min((int)candidates.size(),	RandIntGenerator(1, 2));
+
+			for (int i = 0; i < edgeCount; i++) {
+				int target = candidates[i];
+
+				if (CheckEdgeValidity(source, target)) {
+					// Add to adjacency list
+					adjList[source].push_back(target);
+					// Add to adjacency matrix
+					adjMatrix[source][target] = 1;
+					// Save edge for intersection checking
+					edges.push_back({ source, target });
+				}
+			}
+		}
+	}
+}
+
+void Map::PrintMap()
+{
+	cout << "==================== MAP ====================" << endl << endl;
+
+	cout << "   ";
+
+	for (int col = 0; col < COLS; col++) {
+		cout << setw(3) << col;
+	}
+
+	cout << endl;
+
+	for (int row = 0; row < ROWS; row++) {
+		cout << row << "  ";
+
+		for (int col = 0; col < COLS; col++) {
+			int id = GetNodePos(row, col);
+
+			if (nodes.find(id) != nodes.end()) {
+				cout << setw(3) << NodeTypeSymbol(nodes.at(id).type);
+				SetConsoleTextAttribute(h, 7);	// reset to default white
+			}
+			else {
+				cout << setw(3) << ".";
+			}
+		}
+		cout << endl;
+	}
+
+	SetConsoleTextAttribute(h, 7);	// reset to default white
+	cout << endl << "Legend: " << endl;
+	SetConsoleTextAttribute(h, 4);	// red
+	cout << "Enemy		= E" << endl;
+	SetConsoleTextAttribute(h, 1);	// blue
+	cout << "Mystery         = M" << endl;
+	SetConsoleTextAttribute(h, 6);	// yellow
+	cout << "Treasure	= T" << endl;
+	SetConsoleTextAttribute(h, 2);	// green
+	cout << "Rest		= R" << endl;
+	SetConsoleTextAttribute(h, 5);	// purple
+	cout << "Merchant	= S" << endl;
+	SetConsoleTextAttribute(h, 7);	// reset to default white
+	cout << "Empty		= ." << endl;
+
+}
+
+void Map::GenerateAdjacencyMatrix()
+{
+	cout << "==================== ADJACENCY MATRIX ====================" << endl;
+
+	vector<int> pos;
+
+	for (auto& entry : nodes) {
+		pos.push_back(entry.first);
+	}
+
+	sort(pos.begin(), pos.end());
+
+	cout << "     ";
+
+	for (int p : pos) {
+		cout << setw(4) << p;
+	}
+
+	cout << endl;
+
+	for (int source : pos) {
+		cout << setw(4) << source << " ";
+
+		for (int target : pos) {
+			int value = adjMatrix[source][target];
+			cout << setw(4) << value;
+		}
+		cout << endl;
+	}
+
+	cout << endl << "Matrix dimensions: " 
+		<< pos.size() << " x " << pos.size() << endl;
+}
+
+void Map::GenerateAdjacencyList()
+{
+	cout << "==================== ADJACENCY LIST ====================" << endl;
+
+	cout << endl << "Read from Map" << endl;
+	cout << "Start: Top-left" << endl;
+	cout << "End: Bottom-right" << endl << endl;
+
+	vector<int> pos;
+
+	for (auto& entry : nodes) {
+		pos.push_back(entry.first);
+	}
+
+	sort(pos.begin(), pos.end());
+
+	for (int p : pos) {
+		cout << p << " (" << NodeTypeName(nodes.at(p).type);
+		SetConsoleTextAttribute(h, 7);	// reset to default white
+		cout << ") -> ";
+
+		vector<int>& neighbors = adjList.at(p);
+
+		if (neighbors.empty()) {
+			cout << "None";
+		}
+		else {
+			for (int target : neighbors) {
+				cout << target << " ";
+			}
+		}
+
+		cout << endl;
+	}
+}
+
+void Map::GenerateMap()
+{
+	GenerateNodes();
+
+	// Initialize Adjacency Matrix
+	for (auto& entry : nodes) {
+		int id = entry.first;
+
+		for (auto& destination : nodes) {
+			adjMatrix[id][destination.first] = 0;
+		}
+	}
+
+	GenerateEdges();
+
+	PrintMap();
+
+	cout << endl << endl;
+
+	GenerateAdjacencyList();
+
+	cout << endl << endl;
+
+	GenerateAdjacencyMatrix();
+}

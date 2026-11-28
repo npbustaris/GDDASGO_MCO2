@@ -12,7 +12,10 @@ endif()
 project ("GDDASGO_MCO2")
 
 # Add source to this project's executable.
-add_executable (GDDASGO_MCO2 "main.cpp" "main.h")
+add_executable (GDDASGO_MCO2 
+  "main.cpp" "main.h" 
+  "Map.cpp" "Map.h"
+)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET GDDASGO_MCO2 PROPERTY CXX_STANDARD 20)

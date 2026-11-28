@@ -7,6 +7,9 @@ using namespace std;
 
 int main()
 {
-	cout << "Hello CMake." << endl;
+	Map map;
+
+	map.GenerateMap();
+
 	return 0;
 }
