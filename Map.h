@@ -47,6 +47,9 @@ private:
 public:
 	Map() {}
 
+	const unordered_map<int, Node>& GetNodes() const { return nodes; }
+	const unordered_map<int, vector<int>>& GetAdjList() const { return adjList; }
+
 	int RandIntGenerator(int min, int max);
 	int GetNodePos(int row, int col);
 
