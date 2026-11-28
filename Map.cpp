@@ -63,14 +63,14 @@ void Map::GenerateNodes()
 			int id = GetNodePos(row, col);
 			NodeType type;
 
-			// First row for rest nodes only
+			// FIX 1: first row is enemy only (was rest)
 			if (row == 0) {
-				type = REST;
+				type = ENEMY;
 			}
 
-			// Last row for enemy nodes only
+			// FIX 1: last row is rest only (was enemy)
 			else if (row == ROWS - 1) {
-				type = ENEMY;
+				type = REST;
 			}
 
 			// Middle rows for random assigned node types
@@ -141,21 +141,20 @@ string Map::NodeTypeSymbol(NodeType type)
 	return "None";
 }
 
+// FIX 2: the old check compared the wrong columns
 bool Map::CheckEdgeIntersection(int currNodePos1, int currNodePos2, int nextNodePos1, int nextNodePos2)
 {
+	// New edge: source and target columns
 	int x1 = nodes.at(currNodePos1).col;
 	int x2 = nodes.at(currNodePos2).col;
 
+	// Existing edge: source and target columns
 	int y1 = nodes.at(nextNodePos1).col;
 	int y2 = nodes.at(nextNodePos2).col;
 
-	// Edges sharing endpoints are allowed
-	if (currNodePos1 == currNodePos2 || nextNodePos1 == nextNodePos2) {
-		return false;
-	}
-
-	// Check whether the edges intersect
-	return (x1 - x2) * (y1 - y2) < 0;
+	// Cross = sources and targets are in opposite left/right order
+	// Sharing a source or target gives 0 (allowed)
+	return (x1 - y1) * (x2 - y2) < 0;
 }
 
 bool Map::CheckEdgeValidity(int currentNodePos, int nextNodePos)
@@ -173,6 +172,12 @@ bool Map::CheckEdgeValidity(int currentNodePos, int nextNodePos)
 		return false;
 	}
 
+	// FIX 5: Rest/Treasure/Merchant cannot connect to the same type
+	if (s.type == t.type &&
+		(s.type == REST || s.type == TREASURE || s.type == MERCHANT)) {
+		return false;
+	}
+
 	// Check existing edges
 	for (auto edge : edges) {
 		if (nodes.at(edge.first).row != s.row) continue;
@@ -186,7 +191,7 @@ bool Map::CheckEdgeValidity(int currentNodePos, int nextNodePos)
 	return true;
 }
 
-void Map::GenerateEdges()
+bool Map::GenerateEdges()
 {
 	/*
 	Edges cannot be horizontal, cannot intersect, 
@@ -238,7 +243,88 @@ void Map::GenerateEdges()
 				}
 			}
 		}
+
+		// FIX 3: give an edge to any node that has none
+		// If that is impossible, stop and let GenerateMap try again
+		if (!FixMissingEdges(row)) {
+			return false;
+		}
 	}
+
+	return true;
+}
+
+// NEW (FIX 3): helper functions
+bool Map::HasIncomingEdge(int target)
+{
+	for (auto edge : edges) {
+		if (edge.second == target) return true;
+	}
+	return false;
+}
+
+void Map::AddEdge(int source, int target)
+{
+	adjList[source].push_back(target);
+	adjMatrix[source][target] = 1;
+	edges.push_back({ source, target });
+}
+
+bool Map::FixMissingEdges(int row)
+{
+	// Nodes in this row with no edge up
+	for (int col = 0; col < COLS; col++) {
+		int source = GetNodePos(row, col);
+
+		if (nodes.find(source) == nodes.end()) continue;
+		if (!adjList[source].empty()) continue;
+
+		for (int nextCol = 0; nextCol < COLS; nextCol++) {
+			int target = GetNodePos(row + 1, nextCol);
+
+			if (nodes.find(target) == nodes.end()) continue;
+
+			if (CheckEdgeValidity(source, target)) {
+				AddEdge(source, target);
+				break;
+			}
+		}
+
+		// Still no edge: this map cannot be fixed
+		if (adjList[source].empty()) return false;
+	}
+
+	// Nodes in the next row with no edge in
+	for (int nextCol = 0; nextCol < COLS; nextCol++) {
+		int target = GetNodePos(row + 1, nextCol);
+
+		if (nodes.find(target) == nodes.end()) continue;
+		if (HasIncomingEdge(target)) continue;
+
+		for (int col = 0; col < COLS; col++) {
+			int source = GetNodePos(row, col);
+
+			if (nodes.find(source) == nodes.end()) continue;
+
+			if (CheckEdgeValidity(source, target)) {
+				AddEdge(source, target);
+				break;
+			}
+		}
+
+		// Still no edge in: this map cannot be fixed
+		if (!HasIncomingEdge(target)) return false;
+	}
+
+	return true;
+}
+
+void Map::ClearMap()
+{
+	nodes.clear();
+	edges.clear();
+	adjMatrix.clear();
+	adjList.clear();
 }
 
 void Map::PrintMap()
@@ -359,18 +445,24 @@ void Map::GenerateAdjacencyList()
 
 void Map::GenerateMap()
 {
-	GenerateNodes();
+	// FIX 4: generate again until every node is connected
+	do {
+		ClearMap();
 
-	// Initialize Adjacency Matrix
+		GenerateNodes();
+
+	} while (!GenerateEdges());
+
+	// Initialize Adjacency Matrix (only cells that are still empty)
 	for (auto& entry : nodes) {
 		int id = entry.first;
 
 		for (auto& destination : nodes) {
-			adjMatrix[id][destination.first] = 0;
+			if (adjMatrix[id].count(destination.first) == 0) {
+				adjMatrix[id][destination.first] = 0;
+			}
 		}
 	}
-
-	GenerateEdges();
 
 	PrintMap();
 

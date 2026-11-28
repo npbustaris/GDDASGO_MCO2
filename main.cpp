@@ -13,5 +13,8 @@ int main()
 	map.GenerateMap();
 	RunAllBFS(map);
 
+	cin.get();   // wait for Enter before closing
+	return 0;
+
 	return 0;
 }

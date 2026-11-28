@@ -47,6 +47,7 @@ private:
 public:
 	Map() {}
 
+	// For BFS/DFS (read only)
 	const unordered_map<int, Node>& GetNodes() const { return nodes; }
 	const unordered_map<int, vector<int>>& GetAdjList() const { return adjList; }
 
@@ -62,7 +63,11 @@ public:
 	bool CheckEdgeIntersection(int currNodePos1, int currNodePos2, 
 							   int nextNodePos1, int nextNodePos2);
 	bool CheckEdgeValidity(int currentNodePos, int nextNodePos);
-	void GenerateEdges();
+	bool GenerateEdges();
+	bool HasIncomingEdge(int target);
+	void AddEdge(int source, int target);
+	bool FixMissingEdges(int row);
+	void ClearMap();
 
 	void PrintMap();
 	void GenerateAdjacencyMatrix();
