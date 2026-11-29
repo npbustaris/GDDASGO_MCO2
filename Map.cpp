@@ -473,4 +473,6 @@ void Map::GenerateMap()
 	cout << endl << endl;
 
 	GenerateAdjacencyMatrix();
+
+	cout << endl << endl;
 }
