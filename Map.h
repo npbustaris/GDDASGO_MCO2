@@ -7,6 +7,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <filesystem>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <random>
@@ -70,7 +72,7 @@ public:
 	void ClearMap();
 
 	void PrintMap();
-	void GenerateAdjacencyMatrix();
+	void GenerateAdjacencyMatrix(ostream& out = cout);	// console or file
 	void GenerateAdjacencyList();
 	void GenerateMap();
 };

@@ -373,9 +373,9 @@ void Map::PrintMap()
 
 }
 
-void Map::GenerateAdjacencyMatrix()
+void Map::GenerateAdjacencyMatrix(ostream& out)
 {
-	cout << "==================== ADJACENCY MATRIX ====================" << endl;
+	out << "==================== ADJACENCY MATRIX ====================" << endl;
 
 	vector<int> pos;
 
@@ -385,25 +385,25 @@ void Map::GenerateAdjacencyMatrix()
 
 	sort(pos.begin(), pos.end());
 
-	cout << "     ";
+	out << "    ";
 
 	for (int p : pos) {
-		cout << setw(4) << p;
+		out << setw(3) << p;
 	}
 
-	cout << endl;
+	out << endl;
 
 	for (int source : pos) {
-		cout << setw(4) << source << " ";
+		out << setw(3) << source << " ";
 
 		for (int target : pos) {
 			int value = adjMatrix[source][target];
-			cout << setw(4) << value;
+			out << setw(3) << value;
 		}
-		cout << endl;
+		out << endl;
 	}
 
-	cout << endl << "Matrix dimensions: " 
+	out << endl << "Matrix dimensions: " 
 		<< pos.size() << " x " << pos.size() << endl;
 }
 
@@ -473,6 +473,12 @@ void Map::GenerateMap()
 	cout << endl << endl;
 
 	GenerateAdjacencyMatrix();
+
+	// Also save the matrix to a file (long rows wrap in the console)
+	ofstream matrixFile("adjacency_matrix.txt");
+	GenerateAdjacencyMatrix(matrixFile);
+	cout << endl << "Matrix saved to: "
+		<< filesystem::absolute("adjacency_matrix.txt").string() << endl;
 
 	cout << endl << endl;
 }

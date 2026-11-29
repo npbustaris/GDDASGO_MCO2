@@ -12,7 +12,8 @@ int main()
 	map.GenerateMap();
 	RunAllBFS(map);
 
-	cout << "\n\nPress Enter to end: " << cin.get();   // wait for Enter before closing
+	cout << "\n\nPress Enter to end: ";
+	cin.get();
 
 	return 0;
 }
