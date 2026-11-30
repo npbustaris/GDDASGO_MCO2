@@ -11,6 +11,8 @@ int main()
 
 	map.GenerateMap();
 	RunAllBFS(map);
+
+	cout << endl;
 	RunAllDFS(map);
 	
 	cout << endl;

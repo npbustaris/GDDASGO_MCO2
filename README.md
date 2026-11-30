@@ -9,7 +9,7 @@
 ## Instructions to Run Program
 
 How to compile from the command line
-- C:\MCO> g++ -Wall main.cpp BFS.cpp DFS.cpp Map.cpp Bonus.cpp -o GDDASGO_MCO2.exe
+- C:\MCO> g++ -Wall main.cpp search.cpp Map.cpp Bonus.cpp -o GDDASGO_MCO2.exe
 
 How to run from command line
 - C:\MCO> GDDASGO_MCO2
@@ -22,17 +22,24 @@ Enter "cd" then input the location of the source files in cmd
 ### Sample of Expected Output
 
 Map:
-![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/301fb1e6e3481e51953468c9db070b2e25c22841/sample_output01.png)
+![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/d1598a619cf3ba54927f3e5d51cca11df71d74dd/sample_output01.png)
+<br/>
 
-Adjacency Matrix:
+Adjacency Matrix (Sorry. The entire matrix didn't fit in the screenshot):
+![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/d1598a619cf3ba54927f3e5d51cca11df71d74dd/sample_output02.png)
+<br/>
 
+Adjacency List (Sorry. The entire list didn't fit in the screenshot):
+![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/d1598a619cf3ba54927f3e5d51cca11df71d74dd/sample_output03.png)
+<br/>
 
+BFS Traversal Results:
+![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/d1598a619cf3ba54927f3e5d51cca11df71d74dd/sample_output04.png)
+<br/>
 
-Adjacency List:
-
-
-
-BFS and DFS Traversal Results:
-
+DFS Traversal Results:
+![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/d1598a619cf3ba54927f3e5d51cca11df71d74dd/sample_output05.png)
+<br/>
 
 Bonus Edge Weights:
+![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/d1598a619cf3ba54927f3e5d51cca11df71d74dd/sample_output06.png)
