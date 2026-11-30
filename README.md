@@ -14,9 +14,25 @@ How to compile from the command line
 How to run from command line
 - C:\MCO> GDDASGO_MCO2
 
-note: "C:\MCO>" depends on where the source files are downloaded.
-	  Enter "cd" then input the location of the source files in cmd
+note: <br/>
+"C:\MCO>" depends on where the source files are downloaded. 
+Enter "cd" then input the location of the source files in cmd
 
 
 ### Sample of Expected Output
+
+Map:
 ![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/301fb1e6e3481e51953468c9db070b2e25c22841/sample_output01.png)
+
+Adjacency Matrix:
+
+
+
+Adjacency List:
+
+
+
+BFS and DFS Traversal Results:
+
+
+Bonus Edge Weights:
