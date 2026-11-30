@@ -19,5 +19,4 @@ note: "C:\MCO>" depends on where the source files are downloaded.
 
 
 ### Sample of Expected Output
-
-temp insert image
+![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/301fb1e6e3481e51953468c9db070b2e25c22841/sample_output01.png)
