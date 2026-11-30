@@ -1,10 +1,22 @@
 # GDDASGO_MCO2
 
 | Section | Name | Tasks |
-| :--- | :--- | :--- |
-| S20A | Will Arboleda | Implement DFS traversal algorithm, search algorithm, and table/map for showing node types|
-| S20A | Jan Palejo | Implement BFS traversal algorithm, search algorithm, and bonus edge Weights |
-| S20A | Noah Ustaris | Implement map generation algorithm, adjacency matrix, and adjacency list |
+| :---: | :--- | :--- |
+| S20A | Will Arboleda | - Implement DFS traversal algorithm <br/> - Implement earch algorithm <br/> - Create table/map for showing node types|
+| S20A | Jan Palejo | - Implement BFS traversal algorithm <br/> - Implement search algorithm <br/> - Add bonus edge weights |
+| S20A | Noah Ustaris | - Implement map generation algorithm <br/> - Generate adjacency matrix <br/> - Generate adjacency list |
 
-temp
-<Short description/instructions for running the program and what is the expected output>
+## Instructions to Run Program
+
+How to compile from the command line
+- C:\MCO> g++ -Wall main.cpp BFS.cpp DFS.cpp Map.cpp -o GDDASGO_MCO2.exe
+
+How to run from command line
+- C:\MCO> GDDASGO_MCO2
+
+note: "C:\MCO>" depends on where the source files are downloaded
+
+
+### Sample of Expected Output
+
+temp insert image
