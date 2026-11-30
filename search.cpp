@@ -185,7 +185,7 @@ void RunAllBFS(const Map& map)
 		{
 			cout << "Count: " << result.count << endl;
 		}
-		cout << "Average runtime: " << total.count() / RUNS << " microseconds" << endl;
+		cout << "Average runtime: " << total.count() / RUNS << " microseconds" << endl << endl;
 	}
 }
 
@@ -267,7 +267,7 @@ void RunAllDFS(const Map& map)
 	PathGoal goals[4] = { MOST_TREASURE, MOST_MYSTERY, SAFEST, MOST_DANGEROUS };
 	const int RUNS = 1000;   // repeat to get a measurable time
 
-	cout << "==================== BFS RESULTS ====================" << endl;
+	cout << "==================== DFS RESULTS ====================" << endl;
 
 	for (int i = 0; i < 4; i++)
 	{
