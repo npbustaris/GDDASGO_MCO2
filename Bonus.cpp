@@ -152,6 +152,54 @@ PathResult CheapestRoute(const Map& map)
 	return result;
 }
 
+// Prints the adjacency matrix with edge weights instead of 1s
+void PrintWeightedMatrix(const Map& map, ostream& out)
+{
+	const unordered_map<int, Node>& nodes = map.GetNodes();
+	const unordered_map<int, vector<int>>& adjList = map.GetAdjList();
+
+	vector<int> pos;
+	for (const auto& entry : nodes)
+	{
+		pos.push_back(entry.first);
+	}
+	sort(pos.begin(), pos.end());
+
+	out << "==================== WEIGHTED ADJACENCY MATRIX ====================" << endl;
+
+	// Column labels
+	out << "    ";
+	for (int p : pos)
+	{
+		out << setw(3) << p;
+	}
+	out << endl;
+
+	// One row per node
+	for (int source : pos)
+	{
+		out << setw(3) << source << " ";
+
+		for (int target : pos)
+		{
+			int weight = 0;   // 0 means no edge
+
+			for (int next : adjList.at(source))
+			{
+				if (next == target)
+				{
+					weight = EdgeWeight(nodes.at(source), nodes.at(target));
+				}
+			}
+
+			out << setw(3) << weight;
+		}
+		out << endl;
+	}
+
+	out << endl << "Matrix dimensions: " << pos.size() << " x " << pos.size() << endl;
+}
+
 // Prints the cheapest route with each edge weight, the cost and the runtime
 void RunBonus(const Map& map)
 {
@@ -205,4 +253,10 @@ void RunBonus(const Map& map)
 	}
 
 	cout << "Average runtime: " << total.count() / RUNS << " microseconds" << endl;
+
+	// Also save the weighted matrix to a file (long rows wrap in the console)
+	ofstream matrixFile("weighted_adjacency_matrix.txt");
+	PrintWeightedMatrix(map, matrixFile);
+	cout << "Weighted matrix saved to: "
+		<< filesystem::absolute("weighted_adjacency_matrix.txt").string() << endl;
 }

@@ -33,6 +33,7 @@ void RunAllBFS(const Map& map);
 // Bonus (Jan)
 int EdgeWeight(const Node& from, const Node& to);
 PathResult CheapestRoute(const Map& map);           // count = total cost
+void PrintWeightedMatrix(const Map& map, ostream& out = cout);   // weights instead of 1s
 void RunBonus(const Map& map);
 
 // DFS (Will)
