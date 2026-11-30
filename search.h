@@ -40,5 +40,5 @@ void PrintWeightedMatrix(const Map& map, ostream& out = cout);   // weights inst
 void RunBonus(const Map& map);
 
 // DFS (Will)
-// PathResult DFS(const Map& map, PathGoal goal);
-// void RunAllDFS(const Map& map);
+PathResult DFS(const Map& map, PathGoal goal);
+void RunAllDFS(const Map& map);

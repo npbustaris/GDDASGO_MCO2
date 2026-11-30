@@ -153,7 +153,6 @@ PathResult BFS(const Map& map, PathGoal goal)
 	{
 		result.path.push_back(id);
 	}
-	reverse(result.path.begin(), result.path.end());
 
 	return result;
 }
@@ -174,6 +173,110 @@ void RunAllBFS(const Map& map)
 		for (int run = 0; run < RUNS; run++)
 		{
 			result = BFS(map, goals[i]);
+		}
+		auto endTime = chrono::high_resolution_clock::now();
+
+		chrono::duration<double, micro> total = endTime - startTime;
+
+		cout << endl << GoalName(goals[i]) << endl;
+		cout << "Route: ";
+		PrintPath(map, result);
+		if (result.found)
+		{
+			cout << "Count: " << result.count << endl;
+		}
+		cout << "Average runtime: " << total.count() / RUNS << " microseconds" << endl;
+	}
+}
+
+PathResult DFS(const Map& map, PathGoal goal)
+{
+	const unordered_map<int, Node>& nodes = map.GetNodes();
+	const unordered_map<int, vector<int>>& adjList = map.GetAdjList();
+
+	bool wantMax = (goal != SAFEST);   // safest wants the smallest count
+
+	struct SearchState
+	{
+		int node;
+		int count;
+		vector<int> path;
+	};
+
+	PathResult result;
+	result.found = false;
+	result.count = 0;
+	vector<SearchState> toVisit;
+
+	// Start a depth-first traversal from every first-row node
+	for (const auto& entry : nodes)
+	{
+		const Node& node = entry.second;
+		if (node.row == 0)
+		{
+			SearchState start;
+			start.node = node.pos;
+			start.count = GoalScore(node.type, goal);
+			start.path.push_back(node.pos);
+			toVisit.push_back(start);
+		}
+	}
+
+	while (!toVisit.empty())
+	{
+		SearchState current = toVisit.back();
+		toVisit.pop_back();
+
+		if (nodes.at(current.node).row == ROWS - 1)
+		{
+			bool isBetter = !result.found ||
+				(wantMax ? (current.count > result.count) : (current.count < result.count));
+			if (isBetter)
+			{
+				result.found = true;
+				result.count = current.count;
+				result.path = current.path;
+			}
+			continue;
+		}
+
+		auto found = adjList.find(current.node);
+		if (found == adjList.end())
+		{
+			continue;   // no outgoing edges
+		}
+
+		for (auto next = found->second.rbegin(); next != found->second.rend(); ++next)
+		{
+			SearchState nextState = current;
+			nextState.node = *next;
+			nextState.count += GoalScore(nodes.at(*next).type, goal);
+			nextState.path.push_back(*next);
+			toVisit.push_back(nextState);
+		}
+	}
+
+	reverse(result.path.begin(), result.path.end());
+
+	return result;
+}
+
+// Runs BFS for all 4 goals, prints route and average runtime
+void RunAllDFS(const Map& map)
+{
+	PathGoal goals[4] = { MOST_TREASURE, MOST_MYSTERY, SAFEST, MOST_DANGEROUS };
+	const int RUNS = 1000;   // repeat to get a measurable time
+
+	cout << "==================== BFS RESULTS ====================" << endl;
+
+	for (int i = 0; i < 4; i++)
+	{
+		PathResult result;
+
+		auto startTime = chrono::high_resolution_clock::now();
+		for (int run = 0; run < RUNS; run++)
+		{
+			result = DFS(map, goals[i]);
 		}
 		auto endTime = chrono::high_resolution_clock::now();
 

@@ -144,7 +144,6 @@ PathResult CheapestRoute(const Map& map)
 	{
 		result.path.push_back(id);
 	}
-	reverse(result.path.begin(), result.path.end());
 
 	return result;
 }

@@ -15,7 +15,7 @@ project ("GDDASGO_MCO2")
 add_executable (GDDASGO_MCO2 
   "main.cpp" "main.h" 
   "Map.cpp" "Map.h"
-  "Search.h" "BFS.cpp"
+  "search.h" "search.cpp"
   "Bonus.cpp"
 )
 

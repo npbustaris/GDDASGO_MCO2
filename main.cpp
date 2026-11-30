@@ -1,4 +1,4 @@
-﻿// main.cpp : Defines the entry point for the application.
+// main.cpp : Defines the entry point for the application.
 //
 
 #include "main.h"
@@ -11,6 +11,7 @@ int main()
 
 	map.GenerateMap();
 	RunAllBFS(map);
+	RunAllDFS(map);
 	
 	cout << endl;
 	RunBonus(map);

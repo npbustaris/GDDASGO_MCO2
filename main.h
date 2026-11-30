@@ -5,6 +5,6 @@
 
 #include <iostream>
 #include "Map.h"
-#include "Search.h"
+#include "search.h"
 
 // TODO: Reference additional headers your program requires here.
