@@ -5,6 +5,7 @@
 
 #define NOMINMAX	// to prevent using min() in <Windows.h>
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
