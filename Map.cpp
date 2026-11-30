@@ -63,14 +63,14 @@ void Map::GenerateNodes()
 			int id = GetNodePos(row, col);
 			NodeType type;
 
-			// FIX 1: first row is enemy only (was rest)
+			// First row for rest nodes only
 			if (row == 0) {
-				type = ENEMY;
+				type = REST;
 			}
 
-			// FIX 1: last row is rest only (was enemy)
+			// Last row for enemy nodes only
 			else if (row == ROWS - 1) {
-				type = REST;
+				type = ENEMY;
 			}
 
 			// Middle rows for random assigned node types
@@ -423,8 +423,10 @@ void Map::GenerateAdjacencyList()
 
 	sort(pos.begin(), pos.end());
 
+	int num = 1;
+
 	for (int p : pos) {
-		cout << p << " (" << NodeTypeName(nodes.at(p).type);
+		cout << num << ". " << p << " (" << NodeTypeName(nodes.at(p).type);
 		SetConsoleTextAttribute(h, 7);	// reset to default white
 		cout << ") -> ";
 
@@ -439,6 +441,7 @@ void Map::GenerateAdjacencyList()
 			}
 		}
 
+		num++;
 		cout << endl;
 	}
 }
