@@ -16,6 +16,7 @@ add_executable (GDDASGO_MCO2
   "main.cpp" "main.h" 
   "Map.cpp" "Map.h"
   "Search.h" "BFS.cpp"
+  "Bonus.cpp"
 )
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)

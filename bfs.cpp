@@ -1,5 +1,3 @@
-// BFS.cpp : breadth-first search for the 4 paths (Jan)
-
 #include "Search.h"
 #include <chrono>
 #include <queue>
@@ -29,7 +27,7 @@ int GoalScore(NodeType type, PathGoal goal)
 }
 
 // Letter for printing (no console colors)
-static char TypeLetter(NodeType type)
+char TypeLetter(NodeType type)
 {
 	switch (type)
 	{

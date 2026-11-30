@@ -23,11 +23,17 @@ struct PathResult
 
 string GoalName(PathGoal goal);
 int GoalScore(NodeType type, PathGoal goal);        // 1 if the node counts, else 0
+char TypeLetter(NodeType type);                     // E, M, T, R, S
 void PrintPath(const Map& map, const PathResult& result);
 
 // BFS (Jan)
 PathResult BFS(const Map& map, PathGoal goal);
 void RunAllBFS(const Map& map);
+
+// Bonus (Jan)
+int EdgeWeight(const Node& from, const Node& to);
+PathResult CheapestRoute(const Map& map);           // count = total cost
+void RunBonus(const Map& map);
 
 // DFS (Will)
 // PathResult DFS(const Map& map, PathGoal goal);
