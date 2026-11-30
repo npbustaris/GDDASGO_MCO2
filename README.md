@@ -2,8 +2,8 @@
 
 | Section | Name | Tasks |
 | :---: | :--- | :--- |
-| S20A | Will Arboleda | - Implement DFS traversal algorithm <br/> - Implement earch algorithm <br/> - Create table/map for showing node types|
-| S20A | Jan Palejo | - Implement BFS traversal algorithm <br/> - Implement search algorithm <br/> - Add bonus edge weights |
+| S20A | Will Arboleda | - Implement DFS traversal algorithm <br/> - Implement search algorithm <br/> - Create table/map for showing node types|
+| S20A | Jan Palejo | - Implement BFS traversal algorithm <br/> - Implement search algorithm <br/> - Implement bonus edge weights |
 | S20A | Noah Ustaris | - Implement map generation algorithm <br/> - Generate adjacency matrix <br/> - Generate adjacency list |
 
 ## Instructions to Run Program
