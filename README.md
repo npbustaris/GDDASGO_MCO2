@@ -9,12 +9,13 @@
 ## Instructions to Run Program
 
 How to compile from the command line
-- C:\MCO> g++ -Wall main.cpp BFS.cpp DFS.cpp Map.cpp -o GDDASGO_MCO2.exe
+- C:\MCO> g++ -Wall main.cpp BFS.cpp DFS.cpp Map.cpp Bonus.cpp -o GDDASGO_MCO2.exe
 
 How to run from command line
 - C:\MCO> GDDASGO_MCO2
 
-note: "C:\MCO>" depends on where the source files are downloaded
+note: "C:\MCO>" depends on where the source files are downloaded.
+	  Enter "cd" then input the location of the source files in cmd
 
 
 ### Sample of Expected Output

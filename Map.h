@@ -3,7 +3,9 @@
 
 #pragma once
 
+#ifndef NOMINMAX
 #define NOMINMAX	// to prevent using min() in <Windows.h>
+#endif
 
 #include <algorithm>
 #include <filesystem>

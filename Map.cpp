@@ -228,7 +228,7 @@ bool Map::GenerateEdges()
 			shuffle(candidates.begin(), candidates.end(), generator);
 
 			// Choose one or two destinations
-			int edgeCount = std::min((int)candidates.size(),	RandIntGenerator(1, 2));
+			int edgeCount = std::min((int)candidates.size(), RandIntGenerator(1, 2));
 
 			for (int i = 0; i < edgeCount; i++) {
 				int target = candidates[i];

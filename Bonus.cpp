@@ -1,7 +1,4 @@
 #include "Search.h"
-#include <chrono>
-#include <cmath>
-#include <queue>
 
 const int BUDGET = 18;   // points we can spend to reach the end
 

@@ -2,6 +2,9 @@
 
 #pragma once
 
+#include <chrono>
+#include <cmath>
+#include <queue>
 #include "Map.h"
 
 // The four required paths
