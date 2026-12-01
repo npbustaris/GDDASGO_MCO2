@@ -474,15 +474,15 @@ void Map::GenerateMap()
 
 	GenerateAdjacencyMatrix();
 
-	cout << endl << endl;
-
-	GenerateAdjacencyList();
-
 	// Also save the matrix to a file (long rows wrap in the console)
 	ofstream matrixFile("adjacency_matrix.txt");
 	GenerateAdjacencyMatrix(matrixFile);
 	cout << endl << "Matrix saved to: "
 		<< filesystem::absolute("adjacency_matrix.txt").string() << endl;
+
+	cout << endl << endl;
+
+	GenerateAdjacencyList();
 
 	cout << endl << endl;
 }
