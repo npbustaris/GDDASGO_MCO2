@@ -22,6 +22,7 @@ Enter "cd" then input the location of the source files in cmd
 ### Sample of Expected Output
 
 Map:
+<br/>
 ![image alt](https://github.com/npbustaris/GDDASGO_MCO2/blob/d1598a619cf3ba54927f3e5d51cca11df71d74dd/sample_output01.png)
 <br/>
 
