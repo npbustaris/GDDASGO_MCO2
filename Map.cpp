@@ -63,12 +63,12 @@ void Map::GenerateNodes()
 			int id = GetNodePos(row, col);
 			NodeType type;
 
-			// FIX 1: first row (bottom) is enemy only
+			// First row (bottom) is enemy only
 			if (row == 0) {
 				type = ENEMY;
 			}
 
-			// FIX 1: last row (top) is rest only
+			// Last row (top) is rest only
 			else if (row == ROWS - 1) {
 				type = REST;
 			}
@@ -141,7 +141,6 @@ string Map::NodeTypeSymbol(NodeType type)
 	return "None";
 }
 
-// FIX 2: the old check compared the wrong columns
 bool Map::CheckEdgeIntersection(int currNodePos1, int currNodePos2, int nextNodePos1, int nextNodePos2)
 {
 	// New edge: source and target columns
@@ -172,7 +171,7 @@ bool Map::CheckEdgeValidity(int currentNodePos, int nextNodePos)
 		return false;
 	}
 
-	// FIX 5: Rest/Treasure/Merchant cannot connect to the same type
+	// Rest/Treasure/Merchant cannot connect to the same type
 	if (s.type == t.type &&
 		(s.type == REST || s.type == TREASURE || s.type == MERCHANT)) {
 		return false;
@@ -244,7 +243,7 @@ bool Map::GenerateEdges()
 			}
 		}
 
-		// FIX 3: give an edge to any node that has none
+		// Give an edge to any node that has none
 		// If that is impossible, stop and let GenerateMap try again
 		if (!FixMissingEdges(row)) {
 			return false;
@@ -254,7 +253,6 @@ bool Map::GenerateEdges()
 	return true;
 }
 
-// NEW (FIX 3): helper functions
 bool Map::HasIncomingEdge(int target)
 {
 	for (auto edge : edges) {
@@ -449,7 +447,7 @@ void Map::GenerateAdjacencyList()
 
 void Map::GenerateMap()
 {
-	// FIX 4: generate again until every node is connected
+	// Generate again until every node is connected
 	do {
 		ClearMap();
 
